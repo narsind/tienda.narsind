@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>narsind.recargas · Tienda</title>
+<style>
+:root {
+  --bg1:#05051a; --bg2:#0c0a28; --accent:#00f0ff; --accent2:#ff2eb6; --accent3:#a855f7;
+  --text:#f0f6ff; --muted:#8b9bb8; --ok:#00ff9d; --warn:#ffd60a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg1);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:9000;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);opacity:.3}
+body.season-verano{--bg1:#071018;--bg2:#0a2a3a;--accent:#00e5ff;--accent2:#ffb300;--accent3:#00c853}
+body.season-otono{--bg1:#140a06;--bg2:#2a1408;--accent:#ff8f00;--accent2:#ff5722;--accent3:#ffc107}
+body.season-invierno{--bg1:#060b18;--bg2:#0d1b3a;--accent:#90caf9;--accent2:#b39ddb;--accent3:#80deea}
+body.season-primavera{--bg1:#0a1010;--bg2:#12301f;--accent:#69f0ae;--accent2:#f48fb1;--accent3:#ffe082}
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 10% 0%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 55%),radial-gradient(ellipse 80% 50% at 100% 100%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 50%),radial-gradient(ellipse 50% 40% at 50% 40%,color-mix(in srgb,var(--accent3) 14%,transparent),transparent 55%),linear-gradient(165deg,var(--bg1),var(--bg2) 50%,var(--bg1));animation:bgPulse 14s ease-in-out infinite alternate}
+@keyframes bgPulse{from{filter:hue-rotate(0deg) brightness(1)}to{filter:hue-rotate(12deg) brightness(1.08)}}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.45;animation:float 16s ease-in-out infinite alternate;mix-blend-mode:screen}
+.orb-1{width:320px;height:320px;background:var(--accent);top:-80px;left:-60px}
+.orb-2{width:240px;height:240px;background:var(--accent2);bottom:5%;right:-40px;animation-delay:-4s}
+.orb-3{width:180px;height:180px;background:var(--accent3);top:40%;left:40%;opacity:.25;animation-delay:-8s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.15)}100%{transform:translate(-20px,20px) scale(.92)}}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--accent) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 6%,transparent) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 30%,black 20%,transparent 70%)}
+.header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:rgba(5,5,20,.72);backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,transparent);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:48px;width:auto;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 50%,transparent))}
+.brand-text{font-weight:950;font-size:1.25rem;letter-spacing:-.3px;background:linear-gradient(105deg,var(--accent),#fff 45%,var(--accent2));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.brand-sub{font-size:.72rem;color:var(--muted);font-weight:600}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.season-pill{font-size:.75rem;font-weight:800;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 15%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent)}
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:10px 16px;font-size:.88rem;color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent3));color:#061018;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text)}
+.btn-ok{background:linear-gradient(135deg,#00c853,#00e676);color:#04140a}
+.btn-danger{background:linear-gradient(135deg,#ff1744,#ff5252)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+.hero{text-align:center;padding:28px 12px 18px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:950;line-height:1.15;text-shadow:0 0 40px color-mix(in srgb,var(--accent) 40%,transparent)}
+.hero p{color:var(--muted);margin-top:10px;font-weight:600;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.5}
+.game-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 22px}
+.game-tab{flex:1;min-width:140px;max-width:220px;padding:14px;border-radius:16px;cursor:pointer;text-align:center;background:linear-gradient(160deg,rgba(10,12,32,.85),rgba(4,6,18,.7));border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--muted);font-weight:800;transition:.3s}
+.game-tab:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.game-tab.active{color:#fff;border-color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent2) 15%,transparent));box-shadow:0 0 28px color-mix(in srgb,var(--accent) 25%,transparent)}
+.game-tab small{display:block;font-size:.72rem;opacity:.75;margin-top:4px;font-weight:600}
+.card{background:linear-gradient(145deg,rgba(14,16,42,.78),rgba(8,10,28,.6));backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:20px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.card-title{font-weight:900;font-size:1.05rem;margin-bottom:12px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pkg{background:linear-gradient(160deg,rgba(8,10,28,.95),rgba(4,6,16,.88));border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:16px;padding:16px;cursor:pointer;transition:.35s cubic-bezier(.22,1.2,.36,1);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pkg:hover{transform:translateY(-8px) rotateX(3deg);border-color:var(--accent);box-shadow:0 16px 40px color-mix(in srgb,var(--accent) 20%,transparent)}
+.pkg.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 32px color-mix(in srgb,var(--accent) 25%,transparent)}
+.pkg .name{font-weight:900;font-size:1.05rem;margin-bottom:4px}
+.pkg .amt{color:var(--accent);font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.pkg .prices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.pkg .price{background:rgba(0,0,0,.35);border-radius:10px;padding:8px;font-size:.78rem;font-weight:700}
+.pkg .price b{display:block;font-size:1rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.pkg .price.reg b{color:var(--accent)}
+.pkg .price.r1 b,.pkg .price.r2 b{color:var(--ok)}
+.pkg .price.vip b{color:var(--warn)}
+.badge-alto{display:inline-block;background:#7c3aed;color:#fff;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:6px;margin-left:6px}
+.order-box label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:6px}
+.order-box input,.order-box select,.order-box textarea{width:100%;padding:12px 14px;border-radius:12px;margin-bottom:12px;background:rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);color:var(--text);font-size:1rem;outline:none}
+.order-box input:focus,.order-box select:focus,.order-box textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.preview{background:rgba(0,0,0,.35);border-radius:14px;padding:14px;margin-bottom:12px;border:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);font-variant-numeric:tabular-nums}
+.preview strong{color:var(--accent)}
+.toast-wrap{position:fixed;right:14px;bottom:14px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{background:rgba(10,12,30,.95);border:1px solid var(--accent);color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.err{border-color:#ff5252}.toast.ok{border-color:var(--ok)}
+.admin-overlay{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.admin-overlay.show{display:flex}
+.admin-panel{width:min(960px,100%);background:#0a0c1c;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 24px 80px rgba(0,0,0,.55);padding:18px;margin-bottom:40px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.admin-tabs button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.admin-tabs button.active{color:#fff;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.orders-list{display:flex;flex-direction:column;gap:10px;max-height:55vh;overflow:auto}
+.order-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;font-size:.88rem}
+.order-item .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
+.order-item.pending{border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.order-item.done{border-color:color-mix(in srgb,var(--ok) 40%,transparent);opacity:.85}
+.order-item .meta{color:var(--muted);margin-top:6px;line-height:1.45}
+.order-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.settings-grid{display:grid;gap:10px}
+.settings-pkg{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.08)}
+.settings-pkg h4{margin-bottom:8px;font-size:.92rem}
+.s-row{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:.8rem}
+.s-row input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4);color:#fff}
+.footer{text-align:center;padding:24px;color:var(--muted);font-size:.8rem}
+.hidden{display:none!important}
+
+/* === Cinematic / day-night / seasons === */
+body.day {
+  --sky-a: rgba(255,220,150,.12);
+  --sky-b: rgba(120,200,255,.1);
+  --card-a: rgba(255,255,255,.08);
+}
+body.night {
+  --sky-a: rgba(80,100,255,.14);
+  --sky-b: rgba(180,40,200,.12);
+  --card-a: rgba(0,0,0,.45);
+}
+.bg {
+  animation: bgPulse 16s ease-in-out infinite alternate, cinemaPan 40s ease-in-out infinite alternate;
+  transform-origin: 50% 40%;
+}
+@keyframes cinemaPan {
+  0% { transform: scale(1.05) translate3d(-1.5%, -1%, 0); }
+  50% { transform: scale(1.12) translate3d(1.5%, 1.2%, 0); }
+  100% { transform: scale(1.06) translate3d(-1%, 0.5%, 0); }
+}
+.particles {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(110vh) scale(.4); opacity: 0; }
+  15% { opacity: .7; }
+  85% { opacity: .35; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+/* season particles colors */
+body.season-verano .particle { background: #ffd54f; box-shadow: 0 0 10px #ffb300; }
+body.season-otono .particle { background: #ff8a50; box-shadow: 0 0 10px #ff5722; }
+body.season-invierno .particle { background: #e3f2fd; box-shadow: 0 0 10px #90caf9; border-radius: 2px; }
+body.season-primavera .particle { background: #f8bbd0; box-shadow: 0 0 10px #f48fb1; }
+
+.film-grain {
+  position: fixed; inset: 0; z-index: 8000; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 7999; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.45) 100%);
+}
+.horizon {
+  position: fixed; left: -10%; right: -10%; bottom: 0; height: 38vh; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 40%, rgba(0,0,0,.35));
+  transform: perspective(600px) rotateX(12deg);
+  transform-origin: bottom center;
+  opacity: .85;
+}
+body.day .horizon {
+  background: linear-gradient(180deg, transparent, rgba(255,200,120,.15) 50%, rgba(255,160,80,.08));
+}
+.fx-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
+  background-size: 200% 100%;
+  animation: scan 5s linear infinite;
+  opacity: .75;
+}
+@keyframes scan { to { background-position: -200% 0; } }
+
+.rate-chip {
+  font-size: .72rem; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent2) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent2) 35%, transparent);
+  color: var(--text);
+}
+.pkg .usd {
+  font-size: .72rem; color: var(--muted); margin-top: 6px; font-weight: 700;
+}
+.mode-chip {
+  font-size: .72rem; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+}
+
+
+.bg {
+  position: fixed; inset: -10%; z-index: -3; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 10%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 90%, color-mix(in srgb, var(--accent2) 45%, transparent), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 50%, color-mix(in srgb, var(--accent3) 30%, transparent), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 70% 20%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 50%),
+    linear-gradient(155deg, var(--bg1), var(--bg2) 45%, var(--bg1));
+  animation: bgPulse 10s ease-in-out infinite alternate, cinemaPan 28s ease-in-out infinite alternate;
+  transform-origin: 50% 40%;
+  will-change: transform, filter;
+}
+@keyframes bgPulse {
+  0% { filter: hue-rotate(0deg) brightness(1) saturate(1.1); }
+  50% { filter: hue-rotate(18deg) brightness(1.15) saturate(1.35); }
+  100% { filter: hue-rotate(-8deg) brightness(1.05) saturate(1.2); }
+}
+@keyframes cinemaPan {
+  0% { transform: scale(1.08) translate3d(-2%, -1.5%, 0) rotate(-0.4deg); }
+  33% { transform: scale(1.14) translate3d(2%, 1%, 0) rotate(0.3deg); }
+  66% { transform: scale(1.1) translate3d(1%, 2%, 0) rotate(-0.2deg); }
+  100% { transform: scale(1.12) translate3d(-1.5%, 0.5%, 0) rotate(0.25deg); }
+}
+.orb {
+  position: fixed; border-radius: 50%; filter: blur(50px); z-index: -2; opacity: .7;
+  animation: float 12s ease-in-out infinite alternate; mix-blend-mode: screen;
+  will-change: transform;
+}
+.orb-1 { width: 420px; height: 420px; background: var(--accent); top: -100px; left: -80px; }
+.orb-2 { width: 340px; height: 340px; background: var(--accent2); bottom: 0; right: -60px; animation-delay: -3s; }
+.orb-3 { width: 280px; height: 280px; background: var(--accent3); top: 35%; left: 45%; opacity: .45; animation-delay: -6s; }
+@keyframes float {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(50px,-60px,0) scale(1.25); }
+  100% { transform: translate3d(-40px,40px,0) scale(.9); }
+}
+.grid {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 15%, transparent 75%);
+  animation: gridDrift 20s linear infinite;
+  opacity: .9;
+}
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 48px 48px, 48px 48px; }
+}
+.particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent2);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(105vh) translateX(0) scale(.3); opacity: 0; }
+  10% { opacity: .85; }
+  90% { opacity: .4; }
+  100% { transform: translateY(-15vh) translateX(40px) scale(1.2); opacity: 0; }
+}
+body.season-verano .particle { background: #ffe082; box-shadow: 0 0 14px #ffc107, 0 0 28px #ff9800; }
+body.season-otono .particle { background: #ffab40; box-shadow: 0 0 14px #ff6d00; }
+body.season-invierno .particle { background: #e3f2fd; box-shadow: 0 0 14px #90caf9; width: 3px !important; height: 10px !important; border-radius: 2px; }
+body.season-primavera .particle { background: #f8bbd0; box-shadow: 0 0 14px #ec407a; }
+
+
+/* === Game themes === */
+body[data-game="bloodstrike"] {
+  --accent: #ffc107 !important;
+  --accent2: #ff8f00 !important;
+  --accent3: #ffe082 !important;
+  --bg1: #120a02 !important;
+  --bg2: #2a1606 !important;
+}
+body[data-game="bloodstrike"] .particle {
+  background: #ffd700 !important;
+  box-shadow: 0 0 14px #ffc107, 0 0 28px #ff8f00 !important;
+  border-radius: 2px !important;
+}
+body[data-game="pubg"] {
+  --accent: #69f0ae !important;
+  --accent2: #00c853 !important;
+  --accent3: #c8e6c9 !important;
+  --bg1: #02140a !important;
+  --bg2: #0a2414 !important;
+}
+body[data-game="pubg"] .particle {
+  background: #a5d6a7 !important;
+  box-shadow: 0 0 12px #69f0ae, 0 0 22px #00e676 !important;
+}
+body[data-game="freefire"] {
+  --accent: #00f0ff !important;
+  --accent2: #ff2eb6 !important;
+  --accent3: #a855f7 !important;
+}
+
+/* Gold / dollar floating icons */
+.theme-float {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.theme-float span {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: floatIcon linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255,200,0,.5));
+  user-select: none;
+}
+@keyframes floatIcon {
+  0% { transform: translateY(110vh) rotate(0deg) scale(.6); opacity: 0; }
+  12% { opacity: .85; }
+  88% { opacity: .45; }
+  100% { transform: translateY(-15vh) rotate(25deg) scale(1.15); opacity: 0; }
+}
+
+/* Christmas layer */
+body.xmas .xmas-layer { display: block !important; }
+.xmas-layer {
+  display: none;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.xmas-layer i {
+  position: absolute;
+  color: #fff;
+  font-style: normal;
+  font-size: 1rem;
+  opacity: 0;
+  animation: snow linear infinite;
+  text-shadow: 0 0 8px rgba(200,230,255,.8);
+}
+@keyframes snow {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translateY(110vh) translateX(30px); opacity: .2; }
+}
+.xmas-banner {
+  display: none;
+  text-align: center;
+  margin: 0 auto 16px;
+  max-width: 640px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: .92rem;
+  background: linear-gradient(135deg, rgba(200,30,40,.35), rgba(20,120,60,.35));
+  border: 1px solid rgba(255,220,120,.45);
+  box-shadow: 0 0 30px rgba(255,60,60,.15);
+  color: #fff8e7;
+}
+body.xmas .xmas-banner { display: block; }
+
+/* Reglamento card */
+.rules-card details {
+  border-radius: 14px;
+  background: rgba(0,0,0,.28);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding: 12px 14px;
+}
+.rules-card summary {
+  cursor: pointer;
+  font-weight: 900;
+  color: var(--accent);
+  list-style: none;
+}
+.rules-card summary::-webkit-details-marker { display: none; }
+.rules-card .rules-body {
+  margin-top: 12px;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.rules-card .rules-body li { margin: 0 0 8px 1.1em; }
+.rules-card .warn {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,200,0,.12);
+  border: 1px solid rgba(255,200,0,.35);
+  font-weight: 700;
+  font-size: .86rem;
+  color: #ffe082;
+}
+
+
+.music-btn {
+  position: fixed; left: 14px; bottom: 14px; z-index: 1100;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: rgba(8,10,28,.85);
+  backdrop-filter: blur(12px);
+  color: var(--accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0,0,0,.4), 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent);
+  transition: transform .2s, box-shadow .2s;
+}
+.music-btn:hover { transform: scale(1.08); }
+.music-btn.on {
+  color: #041018;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.music-label {
+  position: fixed; left: 72px; bottom: 26px; z-index: 1100;
+  font-size: .72rem; font-weight: 800; color: var(--muted);
+  pointer-events: none; opacity: .85;
+}
+
+
+.bg-video {
+  position: fixed; inset: 0; z-index: -4; pointer-events: none;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 1s ease;
+  filter: saturate(1.15) contrast(1.05) brightness(0.55);
+}
+.bg-video.show { opacity: 0.55; }
+body.day .bg-video.show { opacity: 0.42; filter: saturate(1.1) brightness(0.7); }
+body[data-game="bloodstrike"] .bg-video.show { filter: saturate(1.2) sepia(.15) brightness(0.5); }
+body[data-game="pubg"] .bg-video.show { filter: saturate(1.15) hue-rotate(-10deg) brightness(0.5); }
+/* keep cards readable over video */
+.card, .header, .pkg {
+  background: linear-gradient(145deg, rgba(10,12,28,.88), rgba(6,8,20,.78));
+}
+.upload-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0;
+}
+.upload-row input[type=file] {
+  max-width: 100%;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.media-status { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+
+/* === Smooth transitions === */
+html { scroll-behavior: smooth; }
+body {
+  transition: background-color .8s ease, color .5s ease, filter .8s ease;
+}
+.bg {
+  transition: filter 1.2s ease, opacity 1s ease;
+}
+.bg-video {
+  transition: opacity 1.1s ease, filter 1.2s ease, transform 8s ease;
+}
+.bg-video.show {
+  transform: scale(1.04);
+}
+.header, .card, .pkg, .game-tab, .btn, .season-pill, .mode-chip, .rate-chip,
+.preview, .rules-card details, .admin-panel, .order-item, .music-btn {
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    box-shadow .35s ease,
+    border-color .35s ease,
+    background .45s ease,
+    color .35s ease,
+    opacity .4s ease,
+    filter .45s ease;
+}
+.pkg-grid {
+  transition: opacity .35s ease, transform .35s ease;
+}
+.pkg-grid.switching {
+  opacity: 0;
+  transform: translateY(12px) scale(.98);
+  pointer-events: none;
+}
+.pkg {
+  animation: pkgIn .45s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes pkgIn {
+  from { opacity: 0; transform: translateY(16px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pkg:nth-child(1) { animation-delay: .02s; }
+.pkg:nth-child(2) { animation-delay: .05s; }
+.pkg:nth-child(3) { animation-delay: .08s; }
+.pkg:nth-child(4) { animation-delay: .11s; }
+.pkg:nth-child(5) { animation-delay: .14s; }
+.pkg:nth-child(6) { animation-delay: .17s; }
+.pkg:nth-child(7) { animation-delay: .2s; }
+.pkg:nth-child(8) { animation-delay: .23s; }
+
+.game-tab.active {
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, background .4s ease, border-color .35s ease;
+}
+.preview {
+  transition: background .4s ease, border-color .4s ease, transform .3s ease;
+}
+.preview.pulse {
+  animation: previewPulse .55s ease;
+}
+@keyframes previewPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.hero h1, .hero p, .xmas-banner {
+  transition: opacity .5s ease, transform .5s ease, color .5s ease;
+}
+.fade-swap {
+  animation: fadeSwap .5s ease;
+}
+@keyframes fadeSwap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-overlay {
+  transition: opacity .35s ease, backdrop-filter .35s ease;
+}
+.admin-overlay.show {
+  animation: overlayIn .35s ease;
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.admin-panel {
+  animation: panelIn .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.toast {
+  animation: toastIn .35s cubic-bezier(.22,1,.36,1);
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* theme float / particles soft fade */
+.theme-float, .particles, .xmas-layer {
+  transition: opacity .6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Advanced free animations */
+@keyframes aurora {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(25deg) brightness(1.12); }
+  100% { filter: hue-rotate(-10deg) brightness(1.05); }
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes floatY {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 25%, transparent); }
+  50% { box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 55%, transparent); }
+}
+@keyframes borderDance {
+  0% { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  50% { border-color: color-mix(in srgb, var(--accent2) 55%, transparent); }
+  100% { border-color: color-mix(in srgb, var(--accent3) 40%, transparent); }
+}
+.bg { animation: bgPulse 10s ease-in-out infinite alternate, cinemaPan 28s ease-in-out infinite alternate, aurora 18s ease-in-out infinite; }
+.card {
+  animation: borderDance 8s ease-in-out infinite, glowPulse 5s ease-in-out infinite;
+}
+.game-tab.active { animation: glowPulse 2.8s ease-in-out infinite; }
+.brand-text {
+  background-size: 200% auto;
+  animation: shine 5s linear infinite, floatY 6s ease-in-out infinite;
+}
+.music-btn.on { animation: glowPulse 2s ease-in-out infinite; }
+.xmas-banner {
+  background-size: 200% 200%;
+  animation: shimmer 6s linear infinite, floatY 5s ease-in-out infinite;
+}
+.order-item.incomplete { border-color: color-mix(in srgb, #ff5252 55%, transparent); }
+.order-item .reason {
+  margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.05); font-size: .82rem; line-height: 1.4;
+}
+.track-box input { margin-bottom: 8px; }
+.status-pill {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: .72rem; font-weight: 900; letter-spacing: .02em;
+}
+.status-pill.pending { background: rgba(255,214,10,.15); color: #ffd60a; }
+.status-pill.done { background: rgba(0,255,157,.15); color: #00ff9d; }
+.status-pill.incomplete { background: rgba(255,82,82,.15); color: #ff8a80; }
+.promo-hint {
+  font-size: .82rem; font-weight: 700; color: var(--muted);
+  margin: 0 0 12px; line-height: 1.45;
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.promo-hint.live {
+  border-color: color-mix(in srgb, var(--ok) 50%, transparent);
+  color: #b9f6ca;
+}
+
+</style>
+</head>
+<body>
+<video class="bg-video" id="bgVideo" muted loop playsinline autoplay></video>
+<div class="bg"></div><div class="grid"></div>
+<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<div class="particles" id="particles"></div>
+<div class="theme-float" id="themeFloat" aria-hidden="true"></div>
+<div class="xmas-layer" id="xmasLayer" aria-hidden="true"></div>
+<div class="horizon"></div>
+<div class="vignette"></div>
+<div class="film-grain"></div>
+<div class="fx-bar"></div>
+<header class="header">
+  <div class="brand">
+    <img src="data:image/png;base64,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" alt="narsind">
+    <div><div class="brand-text">narsind.recargas</div><div class="brand-sub">Tienda · Nicaragua · C$</div></div>
+  </div>
+  <div class="header-actions">
+    <span class="season-pill" id="seasonPill">Temporada</span>
+    <span class="mode-chip" id="modeChip">🌙 Noche</span>
+    <span class="rate-chip" id="rateChip">C$ · USD</span>
+    <button class="btn btn-ghost" onclick="openAdmin()">🔐 Admin</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Recargas gaming al instante</h1>
+    <p>Elige juego y paquete, envía tu solicitud. Confirmamos Banpro y entregamos a tu ID.</p>
+  </section>
+  <div class="game-tabs" id="gameTabs">
+    <button class="game-tab active" data-game="freefire" onclick="setGame('freefire')">💎 Free Fire<small>Diamantes</small></button>
+    <button class="game-tab" data-game="bloodstrike" onclick="setGame('bloodstrike')">🪙 Blood Strike<small>Gold / Pass</small></button>
+    <button class="game-tab" data-game="pubg" onclick="setGame('pubg')">🪂 PUBG Mobile<small>UC</small></button>
+  </div>
+  <div class="card">
+    <div class="card-title"><span id="catIcon">💎</span> <span id="catTitle">Catálogo Free Fire</span></div>
+    <div class="pkg-grid" id="pkgGrid"></div>
+  </div>
+  <div class="card order-box">
+    <div class="card-title">🛒 Solicitar compra</div>
+    <div class="preview" id="orderPreview">Selecciona un paquete del catálogo.</div>
+    <label>ID / UID del jugador</label>
+    <input id="ordId" inputmode="numeric" placeholder="Solo números">
+    <div class="row2">
+      <div><label>Tu nombre (opcional)</label><input id="ordName" placeholder="Contacto / dinámicas"></div>
+      <div><label>WhatsApp / contacto</label><input id="ordContact" placeholder="Número o usuario"></div>
+    </div>
+    <div class="row2">
+      <div><label>Método de pago</label>
+        <select id="ordPay"><option>Transferencia Banpro</option><option>Depósito Banpro</option><option>Efectivo</option></select>
+      </div>
+      <div><div class="promo-hint" id="promoHint">Promociones Ronda 1 y Ronda 2 solo sábados 8:00–10:00 a.m.</div>
+        <label>Tarifa deseada</label>
+        <select id="ordTarifa" onchange="updatePreview()">
+          <option value="regular">Regular</option><option value="ronda1">Ronda 1 (sábados)</option>
+          <option value="ronda2">Ronda 2 (sábados)</option><option value="vip">VIP</option>
+        </select>
+      </div>
+    </div>
+    <label>Nota (opcional)</label>
+    <textarea id="ordNote" rows="2" placeholder="Comprobante, horario, etc."></textarea>
+    <button class="btn btn-ok" style="width:100%;padding:14px;font-size:1rem" onclick="submitOrder()">✦ Enviar solicitud de compra</button>
+    <p style="margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.45">Sábados 8:00–10:00 a.m.: Ronda 1 (10 cupos) y Ronda 2 (20 cupos). VIP: 2 paquetes altos en el mismo ID → 10 cupos VIP.</p>
+  </div>
+
+  
+  <div class="card track-box" id="trackBox">
+    <div class="card-title">🔔 Estado de mi solicitud</div>
+    <p class="promo-hint">Consulta con tu ID de jugador si tu pedido fue completado o incompleto y el motivo.</p>
+    <label>Tu ID de jugador</label>
+    <input id="trackId" inputmode="numeric" placeholder="ID numérico">
+    <button class="btn btn-primary" type="button" onclick="trackOrders()">Buscar mis solicitudes</button>
+    <div id="trackResults" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card rules-card" id="rulesCard">
+    <div class="card-title">📜 Reglamento de recargas</div>
+    <details open>
+      <summary>Ver reglas claras (léelo antes de pagar) ▾</summary>
+      <div class="rules-body">
+        <ol style="padding-left:1.1em;margin:0">
+          <li><strong>ID exacto.</strong> Solo región LATAM / Américas. El ID debe ser numérico y correcto.</li>
+          <li><strong>Pago primero.</strong> La recarga se procesa cuando el dinero llegó completo (Banpro o efectivo) por el monto exacto.</li>
+          <li><strong>Tiempo de entrega.</strong> La mayoría llega en minutos. En horas pico, sábados o revisión extra, <strong>puede tardar hasta 2 horas</strong>. No es lo habitual, pero puede ocurrir.</li>
+          <li><strong>Sábados 8:00–10:00 a.m.</strong> Ronda 1 (10 cupos) y luego Ronda 2 (20 cupos). Fuera de horario o sin cupos = tarifa Regular.</li>
+          <li><strong>VIP.</strong> Durante la promoción de sábados (8:00–10:00 a.m.), si compras <strong>2 paquetes altos (⭐) a precio Regular</strong> (sin usar Ronda 1/2), desbloqueas rango VIP con 10 cupos. Cada recarga VIP descuenta 1 cupo.</li>
+          <li><strong>Error de ID.</strong> Si el error es del cliente, no hay reembolso. Si el error es nuestro, se corrige sin costo.</li>
+          <li><strong>Reembolsos.</strong> No hay reembolso cuando la recarga ya fue enviada al ID indicado.</li>
+          <li><strong>Comprobante.</strong> Guarda tu comprobante y envíalo con ID + paquete al solicitar.</li>
+        </ol>
+        <div class="warn">⏳ Aviso de tiempo: aunque casi siempre es rápido, algunas recargas pueden demorar <strong>hasta 2 horas</strong>. Si pasa de ese tiempo, escríbenos con tu comprobante.</div>
+      </div>
+    </details>
+  </div>
+
+</main>
+<footer class="footer">narsind.recargas · Free Fire · Blood Strike · PUBG Mobile · Córdobas (C$)</footer>
+
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <h2>Panel administrador</h2>
+      <button class="btn btn-ghost" onclick="closeAdmin()">Cerrar</button>
+    </div>
+    <div id="adminLogin">
+      <label style="font-size:.8rem;font-weight:800;color:var(--muted)">Clave de admin</label>
+      <input type="password" id="adminPass" placeholder="Clave" style="width:100%;padding:12px;border-radius:12px;margin:8px 0 12px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);color:#fff">
+      <button class="btn btn-primary" onclick="loginAdmin()">Entrar</button>
+      
+    </div>
+    <div id="adminApp" class="hidden">
+      <div class="admin-tabs">
+        <button class="active" data-atab="orders" onclick="showAdminTab('orders')">📥 Solicitudes</button>
+        <button data-atab="prices" onclick="showAdminTab('prices')">💰 Precios</button>
+        <button data-atab="settings" onclick="showAdminTab('settings')">⚙️ Ajustes</button>
+      </div>
+      <div id="tab-orders">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="renderOrders('all')">Todas</button>
+          <button class="btn btn-ghost" onclick="renderOrders('pending')">Pendientes</button>
+          <button class="btn btn-ghost" onclick="renderOrders('done')">Completadas</button>
+          <button class="btn btn-ghost" onclick="renderOrders('incomplete')">Incompletas</button>
+        </div>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+      <div id="tab-prices" class="hidden">
+        <div class="row2" style="margin-bottom:10px">
+          <select id="adminGame" onchange="renderAdminPrices()" style="padding:10px;border-radius:10px;background:#000;color:#fff;border:1px solid #333">
+            <option value="freefire">Free Fire</option><option value="bloodstrike">Blood Strike</option><option value="pubg">PUBG Mobile</option>
+          </select>
+          <button class="btn btn-primary" onclick="saveAdminPrices()">Guardar precios</button>
+        </div>
+        <div class="settings-grid" id="adminPrices"></div>
+      </div>
+      <div id="tab-settings" class="hidden">
+        <label style="font-size:.8rem;font-weight:800;color:var(--muted)">URL del servidor (API)</label>
+        <input id="apiUrl" value="" placeholder="http://127.0.0.1:8787" style="width:100%;padding:12px;border-radius:12px;margin:8px 0;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);color:#fff">
+        <button class="btn btn-ghost" onclick="saveApiUrl()">Guardar URL y recargar catálogo</button>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:16px 0">
+        
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:16px 0">
+        <h3 style="margin:0 0 8px;font-size:1rem;color:var(--accent)">🎬 Medios (servidor)</h3>
+        <p style="font-size:.78rem;color:var(--muted);margin-bottom:10px;line-height:1.45">Sube MP3 de fondo (bucle) y un video por juego. Puedes hacerlo en modo local (se guarda en este navegador) o en el servidor si está activo. No hay límite artificial en la app.</p>
+        <div class="upload-row">
+          <label style="font-weight:800;font-size:.8rem">🎵 Música MP3</label>
+          <input type="file" id="upMusic" accept="audio/*,.mp3,.ogg,.wav,.m4a">
+          <button class="btn btn-primary" type="button" onclick="uploadMusic()">Subir música</button>
+          <button class="btn btn-ghost" type="button" onclick="deleteMedia('music')">Quitar</button>
+        </div>
+        <div class="upload-row">
+          <label style="font-weight:800;font-size:.8rem">🎥 Video juego</label>
+          <select id="upVideoGame" style="padding:8px;border-radius:8px;background:#000;color:#fff;border:1px solid #333">
+            <option value="freefire">Free Fire</option>
+            <option value="bloodstrike">Blood Strike</option>
+            <option value="pubg">PUBG Mobile</option>
+          </select>
+          <input type="file" id="upVideo" accept="video/*,.mp4,.webm,.mov">
+          <button class="btn btn-primary" type="button" onclick="uploadVideo()">Subir video</button>
+          <button class="btn btn-ghost" type="button" onclick="deleteMedia('video')">Quitar video</button>
+        </div>
+        <div class="media-status" id="mediaStatus">Medios: —</div>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:16px 0">
+
+        <label style="font-size:.8rem;font-weight:800;color:var(--muted)">Nueva clave admin</label>
+        <input type="password" id="newPass" placeholder="Mínimo 6 caracteres" style="width:100%;padding:12px;border-radius:12px;margin:8px 0;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);color:#fff">
+        <button class="btn btn-primary" onclick="changePass()">Cambiar clave</button>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:16px 0">
+        <button class="btn btn-ghost" onclick="exportOrders()">⬇️ Exportar solicitudes JSON</button>
+        <button class="btn btn-danger" style="margin-left:8px" onclick="if(confirm('¿Borrar todas las solicitudes?')){state.orders=[];save();renderOrders();toast('Borradas','ok')}">Borrar solicitudes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Música">🎵</button>
+<span class="music-label" id="musicLabel">Música off</span>
+<div class="toast-wrap" id="toasts"></div>
+<script>
+
+const DEFAULT = {
+  freefire: { name:'Free Fire', icon:'💎', unit:'💎', packages:[
+    {id:'ff110',label:'100 + 10',amount:110,alto:false,costo:36.26,regular:45,ronda1:40,ronda2:42,vip:39},
+    {id:'ff341',label:'310 + 31',amount:341,alto:false,costo:97.29,regular:120,ronda1:106,ronda2:112,vip:103},
+    {id:'ff572',label:'520 + 52',amount:572,alto:false,costo:164.06,regular:195,ronda1:175,ronda2:185,vip:170},
+    {id:'ff1166',label:'1,060 + 106',amount:1166,alto:true,costo:312.87,regular:370,ronda1:330,ronda2:350,vip:325},
+    {id:'ff2398',label:'2,180 + 218',amount:2398,alto:true,costo:621.92,regular:730,ronda1:650,ronda2:690,vip:640},
+    {id:'ff6160',label:'5,600 + 560',amount:6160,alto:true,costo:1488.02,regular:1730,ronda1:1540,ronda2:1630,vip:1515}
+  ]},
+  bloodstrike: { name:'Blood Strike', icon:'🪙', unit:'🪙', packages:[
+    {id:'bs105',label:'100 + 5 Gold',amount:105,alto:false,costo:35.20,regular:46,ronda1:40,ronda2:43,vip:38},
+    {id:'bs320',label:'300 + 20 Gold',amount:320,alto:false,costo:95.00,regular:125,ronda1:108,ronda2:115,vip:103},
+    {id:'bs540',label:'500 + 40 Gold',amount:540,alto:false,costo:154.00,regular:200,ronda1:175,ronda2:185,vip:165},
+    {id:'bs1100',label:'1000 + 100 Gold',amount:1100,alto:true,costo:302.60,regular:395,ronda1:340,ronda2:365,vip:325},
+    {id:'bs2260',label:'2000 + 260 Gold',amount:2260,alto:true,costo:599.60,regular:780,ronda1:665,ronda2:710,vip:645},
+    {id:'bs5800',label:'5000 + 800 Gold',amount:5800,alto:true,costo:1490.80,regular:1920,ronda1:1650,ronda2:1750,vip:1590},
+    {id:'bspe',label:'Strike Pass Elite',amount:0,alto:false,costo:129.30,regular:170,ronda1:148,ronda2:158,vip:140},
+    {id:'bspp',label:'Strike Pass Premium',amount:0,alto:false,costo:279.70,regular:365,ronda1:315,ronda2:335,vip:300}
+  ]},
+  pubg: { name:'PUBG Mobile', icon:'💵', unit:'UC', packages:[
+    {id:'pg60',label:'60 UC',amount:60,alto:false,costo:38.50,regular:50,ronda1:44,ronda2:47,vip:42},
+    {id:'pg325',label:'300 + 25 UC',amount:325,alto:false,costo:175.00,regular:225,ronda1:195,ronda2:210,vip:188},
+    {id:'pg660',label:'600 + 60 UC',amount:660,alto:true,costo:345.00,regular:440,ronda1:385,ronda2:410,vip:370},
+    {id:'pg1800',label:'1500 + 300 UC',amount:1800,alto:true,costo:855.00,regular:1080,ronda1:950,ronda2:1010,vip:915},
+    {id:'pg3850',label:'3000 + 850 UC',amount:3850,alto:true,costo:1705.00,regular:2150,ronda1:1890,ronda2:2000,vip:1820}
+  ]}
+};
+const KEY='narsind_store_v1';
+
+
+/* === Ambient / chill game music (Web Audio, original, sin archivos externos) === */
+let audioCtx = null;
+let musicOn = false;
+let musicTimer = null;
+let masterGain = null;
+
+function ensureAudio() {
+  if (audioCtx) return audioCtx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AC();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.0;
+  masterGain.connect(audioCtx.destination);
+  return audioCtx;
+}
+
+function envGain(g, t0, a, d, s, r, peak) {
+  g.gain.cancelScheduledValues(t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(peak, t0 + a);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * s), t0 + a + d);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + d + r);
+}
+
+function playPad(freq, dur, peak) {
+  const ctx = ensureAudio();
+  const t0 = ctx.currentTime + 0.02;
+  const osc = ctx.createOscillator();
+  const osc2 = ctx.createOscillator();
+  const g = ctx.createGain();
+  const f = ctx.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.value = 900;
+  osc.type = 'sine';
+  osc2.type = 'triangle';
+  osc.frequency.value = freq;
+  osc2.frequency.value = freq * 0.5;
+  osc.connect(f);
+  osc2.connect(f);
+  f.connect(g);
+  g.connect(masterGain);
+  envGain(g, t0, 0.35, 0.5, 0.45, Math.max(0.4, dur - 0.9), peak);
+  osc.start(t0);
+  osc2.start(t0);
+  osc.stop(t0 + dur + 0.1);
+  osc2.stop(t0 + dur + 0.1);
+}
+
+function playPluck(freq, peak) {
+  const ctx = ensureAudio();
+  const t0 = ctx.currentTime + 0.01;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, t0);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.92, t0 + 0.25);
+  osc.connect(g);
+  g.connect(masterGain);
+  envGain(g, t0, 0.01, 0.08, 0.2, 0.35, peak);
+  osc.start(t0);
+  osc.stop(t0 + 0.55);
+}
+
+// Soft ambient progression (C major / A minor chill)
+const PAD_NOTES = [130.81, 164.81, 196.00, 261.63, 196.00, 164.81]; // C3 E3 G3 C4 ...
+const PLUCK_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 392.00];
+
+function musicTick() {
+  if (!musicOn || !audioCtx) return;
+  const step = (Math.floor(audioCtx.currentTime) % PAD_NOTES.length);
+  playPad(PAD_NOTES[step], 2.2, 0.045);
+  if (Math.random() > 0.35) {
+    const n = PLUCK_NOTES[Math.floor(Math.random() * PLUCK_NOTES.length)];
+    playPluck(n, 0.03);
+  }
+}
+
+function startMusic() {
+  const ctx = ensureAudio();
+  if (ctx.state === 'suspended') ctx.resume();
+  musicOn = true;
+  masterGain.gain.cancelScheduledValues(ctx.currentTime);
+  masterGain.gain.setValueAtTime(masterGain.gain.value || 0.001, ctx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 1.2);
+  if (musicTimer) clearInterval(musicTimer);
+  musicTick();
+  musicTimer = setInterval(musicTick, 1800);
+  const btn = document.getElementById('musicBtn');
+  const lab = document.getElementById('musicLabel');
+  if (btn) btn.classList.add('on');
+  if (lab) lab.textContent = 'Música on';
+}
+
+function stopMusic() {
+  musicOn = false;
+  if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+  if (audioCtx && masterGain) {
+    const t = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(t);
+    masterGain.gain.linearRampToValueAtTime(0.0001, t + 0.6);
+  }
+  if (customAudio) { try { customAudio.pause(); } catch (e) {} }
+  const btn = document.getElementById('musicBtn');
+  const lab = document.getElementById('musicLabel');
+  if (btn) btn.classList.remove('on');
+  if (lab) lab.textContent = 'Música off';
+}
+
+function toggleMusic() {
+  if (musicOn) {
+    stopMusic();
+    if (customAudio) { try { customAudio.pause(); } catch(e){} }
+  } else {
+    ensureAudio();
+    if (mediaState.music && startCustomMusic(true)) {
+      musicOn = true;
+      const btn = document.getElementById('musicBtn');
+      const lab = document.getElementById('musicLabel');
+      if (btn) btn.classList.add('on');
+      if (lab) lab.textContent = 'MP3 on';
+    } else {
+      startMusic();
+    }
+  }
+}
+
+/** Sonido al enviar solicitud de compra */
+function playRequestFX() {
+  try {
+    const ctx = ensureAudio();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t0 = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach(function(freq, i) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(g);
+      g.connect(ctx.destination);
+      const t = t0 + i * 0.09;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.08, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.start(t);
+      osc.stop(t + 0.32);
+    });
+    // soft shimmer
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.value = 1318.5;
+    osc2.connect(g2);
+    g2.connect(ctx.destination);
+    g2.gain.setValueAtTime(0.0001, t0);
+    g2.gain.exponentialRampToValueAtTime(0.04, t0 + 0.15);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+    osc2.start(t0);
+    osc2.stop(t0 + 0.75);
+  } catch (e) {}
+}
+
+/* FX + day/night + rate */
+const FX_RATE_OFFICIAL = 36.71; // ref C$ por 1 USD
+const FX_SPREAD = 0.015; // 1.5% a favor del negocio (moderado)
+function sellRate() { return FX_RATE_OFFICIAL * (1 + FX_SPREAD); } // C$ por USD al vender
+function toUSD(cs) { return cs / sellRate(); }
+function formatUSD(cs) { return '≈ $' + toUSD(cs).toFixed(2) + ' USD'; }
+
+
+function spawnThemeFloats(game) {
+  const box = document.getElementById('themeFloat');
+  if (!box) return;
+  box.innerHTML = '';
+  let icons = [];
+  if (game === 'bloodstrike') icons = ['🥇','🪙','✨','🟡','🏆','💰'];
+  else if (game === 'pubg') icons = ['💵','💲','💸','🟢','🪙','$'];
+  else icons = ['💎','✦','💠','🔷','✨'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.textContent = icons[i % icons.length];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+    s.style.animationDuration = (9 + Math.random() * 12) + 's';
+    s.style.animationDelay = (Math.random() * 8) + 's';
+    box.appendChild(s);
+  }
+}
+
+function applyXmas() {
+  const m = new Date().getMonth() + 1; // 1-12
+  const d = new Date().getDate();
+  // Navidad: diciembre (y primeros días de enero)
+  const xmas = (m === 12) || (m === 1 && d <= 6);
+  document.body.classList.toggle('xmas', xmas);
+  const layer = document.getElementById('xmasLayer');
+  if (!layer) return;
+  layer.innerHTML = '';
+  if (!xmas) return;
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement('i');
+    flake.textContent = (i % 5 === 0) ? '❄' : (i % 7 === 0 ? '🎄' : '✦');
+    flake.style.left = (Math.random() * 100) + '%';
+    flake.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
+    flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+    flake.style.animationDelay = (Math.random() * 10) + 's';
+    layer.appendChild(flake);
+  }
+}
+
+function applyDayNight() {
+  const hour = new Date().getHours();
+  const day = hour >= 6 && hour < 18;
+  document.body.classList.toggle('day', day);
+  document.body.classList.toggle('night', !day);
+  const chip = document.getElementById('modeChip');
+  if (chip) chip.textContent = day ? '☀️ Día' : '🌙 Noche';
+}
+
+function spawnParticles() {
+  const box = document.getElementById('particles');
+  if (!box) return;
+  box.innerHTML = '';
+  const n = 48;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.width = p.style.height = (3 + Math.random() * 6) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    box.appendChild(p);
+  }
+}
+
+function updateRateChip() {
+  const el = document.getElementById('rateChip');
+  if (!el) return;
+  el.textContent = '1 USD ≈ C$' + sellRate().toFixed(2) + ' · margen 1.5%';
+}
+
+
+const API_BASE = (localStorage.getItem('narsind_api') || 'http://127.0.0.1:8787').replace(/\/$/, '');
+let adminToken = localStorage.getItem('narsind_admin_token') || '';
+
+let mediaState = { music: null, videos: {} };
+let customAudio = null;
+
+function mediaUrl(path) {
+  if (!path) return null;
+  if (path.startsWith('http')) return path;
+  return API_BASE + path;
+}
+
+function applyMediaState(m) {
+  mediaState = m || { music: null, videos: {} };
+  const st = document.getElementById('mediaStatus');
+  if (st) {
+    const vids = Object.entries(mediaState.videos || {}).filter(([,v]) => v).map(([k]) => k).join(', ') || 'ninguno';
+    st.textContent = 'Música: ' + (mediaState.music ? 'sí' : 'no') + ' · Videos: ' + vids;
+  }
+  applyGameVideo(state.game || 'freefire');
+  // if music was on with custom track, reload source
+  if (musicOn && mediaState.music) {
+    startCustomMusic(true);
+  }
+}
+
+function applyGameVideo(game) {
+  const vid = document.getElementById('bgVideo');
+  if (!vid) return;
+  const url = mediaUrl((mediaState.videos || {})[game]);
+  if (!url) {
+    vid.classList.remove('show');
+    setTimeout(function(){ if(!mediaUrl((mediaState.videos||{})[state.game])) { vid.removeAttribute('src'); vid.load(); } }, 500);
+    return;
+  }
+  if (vid.dataset.current === url) {
+    vid.classList.add('show');
+    vid.play().catch(function(){});
+    return;
+  }
+  vid.classList.remove('show');
+  setTimeout(function(){
+    vid.dataset.current = url;
+    vid.src = url;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.onloadeddata = function() {
+      vid.classList.add('show');
+      vid.play().catch(function(){});
+    };
+    vid.load();
+  }, 280);
+}
+
+
+/* Media local (IndexedDB) + servidor opcional */
+const MEDIA_DB = 'narsind_media_v1';
+function openMediaDb() {
+  return new Promise(function(resolve, reject) {
+    const req = indexedDB.open(MEDIA_DB, 1);
+    req.onupgradeneeded = function() {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('files')) db.createObjectStore('files');
+    };
+    req.onsuccess = function() { resolve(req.result); };
+    req.onerror = function() { reject(req.error); };
+  });
+}
+async function idbSet(key, blob) {
+  const db = await openMediaDb();
+  return new Promise(function(resolve, reject) {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').put(blob, key);
+    tx.oncomplete = function() { resolve(); };
+    tx.onerror = function() { reject(tx.error); };
+  });
+}
+async function idbGet(key) {
+  const db = await openMediaDb();
+  return new Promise(function(resolve, reject) {
+    const tx = db.transaction('files', 'readonly');
+    const req = tx.objectStore('files').get(key);
+    req.onsuccess = function() { resolve(req.result || null); };
+    req.onerror = function() { reject(req.error); };
+  });
+}
+async function idbDel(key) {
+  const db = await openMediaDb();
+  return new Promise(function(resolve, reject) {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').delete(key);
+    tx.oncomplete = function() { resolve(); };
+    tx.onerror = function() { reject(tx.error); };
+  });
+}
+const localObjectUrls = {};
+function revokeLocal(key) {
+  if (localObjectUrls[key]) {
+    try { URL.revokeObjectURL(localObjectUrls[key]); } catch (e) {}
+    delete localObjectUrls[key];
+  }
+}
+async function loadLocalMediaState() {
+  const out = { music: null, videos: { freefire: null, bloodstrike: null, pubg: null } };
+  try {
+    const music = await idbGet('music');
+    if (music) {
+      revokeLocal('music');
+      localObjectUrls.music = URL.createObjectURL(music);
+      out.music = localObjectUrls.music;
+    }
+    for (const g of ['freefire', 'bloodstrike', 'pubg']) {
+      const blob = await idbGet('video_' + g);
+      if (blob) {
+        revokeLocal('video_' + g);
+        localObjectUrls['video_' + g] = URL.createObjectURL(blob);
+        out.videos[g] = localObjectUrls['video_' + g];
+      }
+    }
+  } catch (e) {}
+  return out;
+}
+
+async function uploadMusic() {
+  const input = document.getElementById('upMusic');
+  if (!input || !input.files || !input.files[0]) return toast('Elige un MP3','err');
+  const file = input.files[0];
+  try {
+    toast('Subiendo música…','ok');
+    // Prefer server if logged in admin + server mode
+    if (state.mode === 'server' && adminToken) {
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const res = await fetch(API_BASE + '/api/admin/upload-music', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + adminToken },
+          body: fd
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const m = await api('/api/media');
+          applyMediaState(m);
+          toast('Música en servidor (' + Math.round((data.size||0)/1024/1024*10)/10 + ' MB)','ok');
+          return;
+        }
+      } catch (e) { /* fallback local */ }
+    }
+    await idbSet('music', file);
+    const local = await loadLocalMediaState();
+    applyMediaState(Object.assign({}, mediaState, { music: local.music, videos: Object.assign({}, mediaState.videos||{}, local.videos) }));
+    // merge: keep server videos if any
+    const merged = await loadLocalMediaState();
+    if (state.mode === 'server') {
+      try {
+        const remote = await api('/api/media');
+        applyMediaState({
+          music: merged.music || mediaUrl(remote.music),
+          videos: {
+            freefire: merged.videos.freefire || mediaUrl(remote.videos && remote.videos.freefire),
+            bloodstrike: merged.videos.bloodstrike || mediaUrl(remote.videos && remote.videos.bloodstrike),
+            pubg: merged.videos.pubg || mediaUrl(remote.videos && remote.videos.pubg)
+          }
+        });
+      } catch (e) {
+        applyMediaState(merged);
+      }
+    } else {
+      applyMediaState(merged);
+    }
+    toast('Música guardada en este navegador','ok');
+  } catch (e) {
+    toast(e.message || 'Error al subir','err');
+  }
+}
+
+async function uploadVideo() {
+  const input = document.getElementById('upVideo');
+  const game = document.getElementById('upVideoGame').value;
+  if (!input || !input.files || !input.files[0]) return toast('Elige un video','err');
+  const file = input.files[0];
+  try {
+    toast('Subiendo video…','ok');
+    if (state.mode === 'server' && adminToken) {
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('game', game);
+        const res = await fetch(API_BASE + '/api/admin/upload-video', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + adminToken },
+          body: fd
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const m = await api('/api/media');
+          applyMediaState(m);
+          toast('Video de ' + game + ' en servidor','ok');
+          return;
+        }
+      } catch (e) {}
+    }
+    await idbSet('video_' + game, file);
+    const merged = await loadLocalMediaState();
+    applyMediaState(merged);
+    toast('Video de ' + game + ' guardado en este navegador','ok');
+    applyGameVideo(state.game || game);
+  } catch (e) {
+    toast(e.message || 'Error al subir','err');
+  }
+}
+
+async function deleteMedia(kind) {
+  try {
+    if (kind === 'music') {
+      if (state.mode === 'server' && adminToken) {
+        try { await api('/api/admin/delete-media', { method:'POST', body:{ kind:'music' } }); } catch (e) {}
+      }
+      await idbDel('music');
+      revokeLocal('music');
+    } else if (kind === 'video') {
+      const game = document.getElementById('upVideoGame').value;
+      if (state.mode === 'server' && adminToken) {
+        try { await api('/api/admin/delete-media', { method:'POST', body:{ kind:'video', game: game } }); } catch (e) {}
+      }
+      await idbDel('video_' + game);
+      revokeLocal('video_' + game);
+    }
+    const local = await loadLocalMediaState();
+    applyMediaState(local);
+    if (kind === 'music') stopMusic();
+    toast('Medio eliminado','ok');
+  } catch (e) {
+    toast(e.message || 'Error','err');
+  }
+}
+
+
+function startCustomMusic(force) {
+  const url = mediaUrl(mediaState.music);
+  if (!url) return false;
+  ensureAudio();
+  if (!customAudio) customAudio = new Audio();
+  customAudio.loop = true;
+  customAudio.volume = 0.45;
+  if (force || customAudio.src.indexOf(url) < 0) {
+    customAudio.src = url;
+  }
+  customAudio.play().catch(function(){});
+  return true;
+}
+
+
+async function api(path, opts) {
+  opts = opts || {};
+  const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+  if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+  const res = await fetch(API_BASE + path, {
+    method: opts.method || 'GET',
+    headers: headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ('Error ' + res.status));
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+async function loadFromServer() {
+  try {
+    const data = await api('/api/catalog');
+    if (data.catalogs) {
+      state.catalogs = data.catalogs;
+      state.mode = 'server';
+      if (data.media) applyMediaState(data.media);
+      else { api('/api/media').then(applyMediaState).catch(function(){}); }
+      return true;
+    }
+  } catch (e) {
+    state.mode = 'local';
+    return false;
+  }
+  return false;
+}
+
+let state={catalogs:JSON.parse(JSON.stringify(DEFAULT)),orders:[],adminPass:'Sissi217@25',game:'freefire',selected:null};
+let adminAuthed=false;
+function load(){try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);state=Object.assign(state,s);if(!state.catalogs||!state.catalogs.freefire)state.catalogs=JSON.parse(JSON.stringify(DEFAULT));if(state.catalogs.gta6)delete state.catalogs.gta6;}}catch(e){}
+  // clave admin fija (migración desde versiones anteriores)
+  state.adminPass = 'Sissi217@25';
+  save();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify({catalogs:state.catalogs,orders:state.orders,adminPass:state.adminPass}));}
+function seasonize(){const m=new Date().getMonth()+1;let s='invierno',name='Invierno';if(m>=3&&m<=5){s='primavera';name='Primavera';}else if(m>=6&&m<=8){s='verano';name='Verano';}else if(m>=9&&m<=11){s='otono';name='Otoño';}document.body.classList.remove('season-verano','season-otono','season-invierno','season-primavera');document.body.classList.add('season-'+s);document.getElementById('seasonPill').textContent='🍂 '+name;}
+function setGame(g){
+  state.game=g;state.selected=null;
+  document.body.setAttribute('data-game', g);
+  document.querySelectorAll('.game-tab').forEach(t=>t.classList.toggle('active',t.dataset.game===g));
+  const c=state.catalogs[g];
+  const title = document.getElementById('catTitle');
+  const icon = document.getElementById('catIcon');
+  const grid = document.getElementById('pkgGrid');
+  if (grid) grid.classList.add('switching');
+  if (title) { title.classList.remove('fade-swap'); void title.offsetWidth; title.classList.add('fade-swap'); }
+  setTimeout(function(){
+    if (icon) icon.textContent=c.icon;
+    if (title) title.textContent='Catálogo '+c.name;
+    renderPkgs();
+    updatePreview();
+    if (grid) grid.classList.remove('switching');
+  }, 180);
+  spawnThemeFloats(g);
+  applyGameVideo(g);
+}
+
+
+function isPromoWindow() {
+  const now = new Date();
+  // Sábado = 6
+  if (now.getDay() !== 6) return false;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  return mins >= 8 * 60 && mins < 10 * 60;
+}
+function refreshTarifaOptions() {
+  const sel = document.getElementById('ordTarifa');
+  const hint = document.getElementById('promoHint');
+  if (!sel) return;
+  const promo = isPromoWindow();
+  const cur = sel.value;
+  const opts = [
+    { v: 'regular', t: 'Regular' },
+    { v: 'ronda1', t: 'Ronda 1 (sábados 8–10 a.m.)', need: true },
+    { v: 'ronda2', t: 'Ronda 2 (sábados 8–10 a.m.)', need: true },
+    { v: 'vip', t: 'VIP (si ya tienes cupos)' }
+  ];
+  sel.innerHTML = '';
+  opts.forEach(function(o) {
+    if (o.need && !promo) return;
+    const op = document.createElement('option');
+    op.value = o.v; op.textContent = o.t;
+    sel.appendChild(op);
+  });
+  if ([].some.call(sel.options, function(o){ return o.value === cur; })) sel.value = cur;
+  else sel.value = 'regular';
+  if (hint) {
+    if (promo) {
+      hint.className = 'promo-hint live';
+      hint.textContent = '🟢 Promoción ACTIVA ahora (sábado 8:00–10:00). Puedes elegir Ronda 1 o Ronda 2. VIP: 2 paquetes altos a precio Regular en este horario.';
+    } else {
+      hint.className = 'promo-hint';
+      hint.textContent = 'Promociones Ronda 1 y Ronda 2 solo los sábados de 8:00 a 10:00 a.m. Fuera de horario solo Regular (y VIP si ya calificas).';
+    }
+  }
+  updatePreview();
+}
+async function trackOrders() {
+  const id = (document.getElementById('trackId').value || '').trim();
+  const box = document.getElementById('trackResults');
+  if (!id || !/^\d+$/.test(id)) return toast('ID numérico obligatorio','err');
+  box.innerHTML = '<p style="color:var(--muted)">Buscando…</p>';
+  try {
+    let orders = [];
+    if (state.mode === 'server') {
+      const data = await api('/api/orders/track?playerId=' + encodeURIComponent(id));
+      orders = data.orders || [];
+    } else {
+      orders = (state.orders || []).filter(function(o){ return o.playerId === id; });
+    }
+    if (!orders.length) {
+      box.innerHTML = '<p style="color:var(--muted)">No hay solicitudes para ese ID en este dispositivo/servidor.</p>';
+      return;
+    }
+    box.innerHTML = orders.map(function(o){
+      const d = new Date(o.ts);
+      const st = o.status || 'pending';
+      const label = st === 'done' ? 'COMPLETADA' : (st === 'incomplete' ? 'INCOMPLETA' : 'PENDIENTE');
+      const reason = o.adminNote || o.notifyMsg || '';
+      return '<div class="order-item '+st+'"><div class="top"><span>'+o.gameName+' · '+o.packageLabel+'</span><span class="status-pill '+st+'">'+label+'</span></div>'+
+        '<div class="meta">C$'+o.price+' · '+o.tarifa+' · '+d.toLocaleString()+'</div>'+
+        (reason ? '<div class="reason"><strong>Mensaje:</strong> '+reason+'</div>' : '')+
+        '</div>';
+    }).join('');
+  } catch (e) {
+    box.innerHTML = '<p style="color:#ff8a80">'+(e.message||'Error')+'</p>';
+  }
+}
+
+function renderPkgs(){
+  const grid=document.getElementById('pkgGrid');
+  const c=state.catalogs[state.game];
+  grid.innerHTML='';
+  c.packages.forEach(function(p, idx){
+    const el=document.createElement('div');
+    el.className='pkg'+(state.selected===p.id?' selected':'');
+    el.style.animationDelay=(idx*0.04)+'s';
+    el.onclick=function(){ state.selected=p.id; renderPkgs(); updatePreview(); };
+    const amt=p.amount>0?(p.amount.toLocaleString()+' '+c.unit):'Pass / ítem';
+    el.innerHTML='<div class="name">'+p.label+(p.alto?'<span class="badge-alto">ALTO</span>':'')+'</div><div class="amt">'+amt+'</div><div class="prices"><div class="price reg">Regular<b>C$'+p.regular+'</b></div><div class="price r1">Ronda 1<b>C$'+p.ronda1+'</b></div><div class="price r2">Ronda 2<b>C$'+p.ronda2+'</b></div><div class="price vip">VIP<b>C$'+p.vip+'</b></div></div><div class="usd">'+formatUSD(p.regular)+' (regular)</div>';
+    grid.appendChild(el);
+  });
+}
+function findPkg(){ return (state.catalogs[state.game].packages||[]).find(function(p){ return p.id===state.selected; }); }
+function updatePreview(){
+  const box=document.getElementById('orderPreview');
+  const p=findPkg();
+  if(!p){ box.innerHTML='Selecciona un paquete del catálogo.'; return; }
+  let tarifa=document.getElementById('ordTarifa').value;
+  if ((tarifa==='ronda1'||tarifa==='ronda2') && !isPromoWindow()) {
+    return toast('Ronda 1/2 solo sábados 8:00–10:00 a.m.','err');
+  }
+  const price=p[tarifa]||p.regular;
+  const c=state.catalogs[state.game];
+  box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
+  box.innerHTML='<strong>'+c.name+'</strong> · '+p.label+(p.amount?' · '+p.amount.toLocaleString()+' '+c.unit:'')+'<br>Tarifa <strong>'+tarifa.toUpperCase()+'</strong> · Total <strong>C$'+price+'</strong> <span style="color:var(--muted)">('+formatUSD(price)+')</span>';
+}
+async function submitOrder(){
+  const p=findPkg();
+  if(!p)return toast('Elige un paquete','err');
+  const id=document.getElementById('ordId').value.trim();
+  if(!id||!/^\d+$/.test(id))return toast('ID numérico obligatorio','err');
+  let tarifa=document.getElementById('ordTarifa').value;
+  if ((tarifa==='ronda1'||tarifa==='ronda2') && !isPromoWindow()) {
+    return toast('Ronda 1/2 solo sábados 8:00–10:00 a.m.','err');
+  }
+  const price=p[tarifa]||p.regular;
+  const c=state.catalogs[state.game];
+  const payload={
+    game:state.game, packageId:p.id, tarifa:tarifa, playerId:id,
+    name:document.getElementById('ordName').value.trim(),
+    contact:document.getElementById('ordContact').value.trim(),
+    pay:document.getElementById('ordPay').value,
+    note:document.getElementById('ordNote').value.trim()
+  };
+  try {
+    if (state.mode === 'server') {
+      await api('/api/orders', { method:'POST', body: payload });
+    } else {
+      state.orders.unshift({
+        id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+        ts:new Date().toISOString(), status:'pending', game:state.game, gameName:c.name,
+        packageId:p.id, packageLabel:p.label, amount:p.amount||0, unit:c.unit, tarifa:tarifa, price:price,
+        playerId:id, name:payload.name, contact:payload.contact, pay:payload.pay, note:payload.note
+      });
+      save();
+    }
+    document.getElementById('ordId').value='';
+    document.getElementById('ordNote').value='';
+    playRequestFX();
+    toast('Solicitud enviada · te contactamos al confirmar el pago','ok');
+  } catch (e) {
+    toast(e.message || 'No se pudo enviar','err');
+  }
+}
+function toast(msg,type){
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');
+  t.textContent=msg;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3200);
+}
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('show');
+  if (adminAuthed) {
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminApp').classList.remove('hidden');
+    renderOrders();
+  } else {
+    document.getElementById('adminLogin').classList.remove('hidden');
+    document.getElementById('adminApp').classList.add('hidden');
+  }
+}
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('show'); }
+async function loginAdmin(){
+  const password = (document.getElementById('adminPass').value || '').trim();
+  if (!password) return toast('Escribe la clave','err');
+  const LOCAL_PASS = 'Sissi217@25';
+  try {
+    if (state.mode === 'server') {
+      try {
+        const data = await api('/api/admin/login', { method:'POST', body:{ password: password } });
+        adminToken = data.token || '';
+        localStorage.setItem('narsind_admin_token', adminToken);
+        adminAuthed = true;
+      } catch (e) {
+        if (password === LOCAL_PASS) {
+          adminAuthed = true;
+          toast('Admin local (servidor no aceptó la sesión)','ok');
+        } else { throw e; }
+      }
+    } else {
+      if (password !== LOCAL_PASS) throw new Error('Clave incorrecta');
+      adminAuthed = true;
+    }
+    state.adminPass = LOCAL_PASS;
+    save();
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminApp').classList.remove('hidden');
+    await renderOrders();
+    toast('Admin activo','ok');
+  } catch (e) {
+    toast(e.message || 'Clave incorrecta','err');
+  }
+}
+function showAdminTab(name){
+  document.querySelectorAll('.admin-tabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.atab===name); });
+  document.getElementById('tab-orders').classList.toggle('hidden', name!=='orders');
+  document.getElementById('tab-prices').classList.toggle('hidden', name!=='prices');
+  document.getElementById('tab-settings').classList.toggle('hidden', name!=='settings');
+  if(name==='prices') renderAdminPrices();
+  if(name==='settings'){ const el=document.getElementById('apiUrl'); if(el) el.value=API_BASE; }
+}
+async function renderOrders(filter){
+  filter=filter||'all';
+  const list=document.getElementById('ordersList');
+  list.innerHTML='<p style="color:var(--muted)">Cargando…</p>';
+  try {
+    let orders=[];
+    if (state.mode === 'server') {
+      const q = filter==='all' ? '' : ('?status='+encodeURIComponent(filter));
+      const data = await api('/api/orders'+q);
+      orders = data.orders || [];
+    } else {
+      orders = state.orders || [];
+      if(filter==='pending') orders=orders.filter(function(o){return o.status==='pending';});
+      if(filter==='done') orders=orders.filter(function(o){return o.status==='done';});
+      if(filter==='incomplete') orders=orders.filter(function(o){return o.status==='incomplete';});
+    }
+    if(!orders.length){ list.innerHTML='<p style="color:var(--muted)">Sin solicitudes.</p>'; return; }
+    list.innerHTML=orders.map(function(o){
+      const d=new Date(o.ts);
+      const st = o.status || 'pending';
+      const stLabel = st==='done'?'COMPLETADA':(st==='incomplete'?'INCOMPLETA':'PENDIENTE');
+      let actions='';
+      actions+='<button class="btn btn-ok" data-act="done" data-id="'+o.id+'">✓ Completada</button>';
+      actions+='<button class="btn btn-danger" data-act="incomplete" data-id="'+o.id+'">✗ Incompleta</button>';
+      actions+='<button class="btn btn-ghost" data-act="pending" data-id="'+o.id+'">Pendiente</button>';
+      actions+='<button class="btn btn-ghost" data-act="del" data-id="'+o.id+'">Eliminar</button>';
+      if (o.contact) {
+        const wa = String(o.contact).replace(/\D/g,'');
+        if (wa) actions+='<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp</a>';
+      }
+      const reason = o.adminNote || o.notifyMsg || '';
+      return '<div class="order-item '+st+'"><div class="top"><span>'+o.gameName+' · '+o.packageLabel+'</span><span class="status-pill '+st+'">'+stLabel+'</span></div><div class="meta">ID: <b>'+o.playerId+'</b> · C$'+o.price+' · '+o.tarifa+' · '+o.pay+(o.contact?'<br>Contacto: '+o.contact:'')+(o.name?'<br>Nombre: '+o.name:'')+(o.note?'<br>Nota cliente: '+o.note:'')+'<br>'+d.toLocaleString()+'</div>'+(reason?'<div class="reason"><strong>Motivo/aviso:</strong> '+reason+'</div>':'')+'<div class="order-actions">'+actions+'</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-act]').forEach(function(btn){
+      btn.onclick=async function(){
+        const id=btn.getAttribute('data-id');
+        const act=btn.getAttribute('data-act');
+        if(act==='del') await delOrder(id);
+        else await markOrder(id, act);
+      };
+    });
+  } catch (e) {
+    list.innerHTML='<p style="color:#ff8a80">'+(e.message||'Error al cargar')+'</p>';
+  }
+}
+async function markOrder(id,status){
+  try {
+    let reason = '';
+    let notifyMsg = '';
+    if (status === 'done') {
+      reason = prompt('Mensaje para el cliente (opcional, ej: Recarga enviada ✔):', 'Tu recarga fue completada. ¡Gracias por comprar en narsind.recargas!') || '';
+      notifyMsg = reason;
+    } else if (status === 'incomplete') {
+      reason = prompt('¿Por qué está incompleta? (obligatorio para el cliente):', '');
+      if (reason === null) return;
+      reason = reason.trim();
+      if (!reason) return toast('Escribe el motivo','err');
+      notifyMsg = 'Solicitud incompleta: ' + reason;
+    }
+    if (state.mode === 'server') {
+      await api('/api/orders/'+encodeURIComponent(id), {
+        method:'PATCH',
+        body:{ status:status, adminNote: reason, notifyMsg: notifyMsg }
+      });
+    } else {
+      const o=state.orders.find(function(x){return x.id===id;});
+      if(o){
+        o.status=status;
+        o.adminNote=reason;
+        o.notifyMsg=notifyMsg;
+        save();
+      }
+    }
+    // WhatsApp deep link if contact looks like phone
+    const list = state.mode === 'server' ? null : state.orders;
+    toast(status==='done'?'Marcada completada':'Actualizada','ok');
+    await renderOrders();
+  } catch(e){ toast(e.message||'Error','err'); }
+}
+async function delOrder(id){
+  if(!confirm('¿Eliminar?'))return;
+  try {
+    if (state.mode === 'server') await api('/api/orders/'+encodeURIComponent(id), { method:'DELETE' });
+    else { state.orders=state.orders.filter(function(x){return x.id!==id;}); save(); }
+    await renderOrders();
+  } catch(e){ toast(e.message||'Error','err'); }
+}
+function renderAdminPrices(){
+  const g=document.getElementById('adminGame').value;
+  const box=document.getElementById('adminPrices');
+  box.innerHTML='';
+  state.catalogs[g].packages.forEach(function(p,i){
+    const div=document.createElement('div');
+    div.className='settings-pkg';
+    div.innerHTML='<h4>'+p.label+(p.alto?' ⭐':'')+'</h4>'+['costo','regular','ronda1','ronda2','vip'].map(function(f){
+      return '<div class="s-row"><span>'+f+'</span><input type="number" step="0.01" data-i="'+i+'" data-f="'+f+'" value="'+p[f]+'"></div>';
+    }).join('');
+    box.appendChild(div);
+  });
+}
+async function saveAdminPrices(){
+  const g=document.getElementById('adminGame').value;
+  document.querySelectorAll('#adminPrices input').forEach(function(inp){
+    const i=+inp.dataset.i, f=inp.dataset.f, v=parseFloat(inp.value);
+    if(!isNaN(v)) state.catalogs[g].packages[i][f]=v;
+  });
+  try {
+    if (state.mode === 'server') await api('/api/catalog', { method:'PUT', body:{ catalogs: state.catalogs } });
+    else save();
+    if(state.game===g) renderPkgs();
+    toast('Precios guardados','ok');
+  } catch(e){ toast(e.message||'Error al guardar','err'); }
+}
+async function changePass(){
+  const p=document.getElementById('newPass').value;
+  if(p.length<6) return toast('Mínimo 6 caracteres','err');
+  try {
+    if (state.mode === 'server') await api('/api/admin/password', { method:'POST', body:{ password:p } });
+    else { state.adminPass=p; save(); }
+    toast('Clave actualizada','ok');
+  } catch(e){ toast(e.message||'Error','err'); }
+}
+function saveApiUrl(){
+  const u=(document.getElementById('apiUrl').value||'').trim().replace(/\/$/, '');
+  if(!u) return toast('URL vacía','err');
+  localStorage.setItem('narsind_api', u);
+  location.reload();
+}
+function exportOrders(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(state.orders,null,2)],{type:'application/json'}));
+  a.download='narsind-solicitudes.json';
+  a.click();
+}
+load();
+seasonize();
+applyDayNight();
+applyXmas();
+spawnParticles();
+updateRateChip();
+spawnThemeFloats('freefire');
+setInterval(applyDayNight, 60*1000);
+setInterval(spawnParticles, 20000);
+(async function boot(){
+  try {
+    const local = await loadLocalMediaState();
+    if (local.music || (local.videos && (local.videos.freefire||local.videos.bloodstrike||local.videos.pubg))) {
+      applyMediaState(local);
+    }
+  } catch (e) {}
+  const ok = await loadFromServer();
+  if (ok) toast('Conectado a base de datos','ok');
+  else toast('Modo local (sin servidor)','err');
+  setGame('freefire');
+})();
+</script>
+</body>
+</html>
